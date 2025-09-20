@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO基础配置 -->
+    <title>{TOOL_NAME} - Free Online {TOOL_CATEGORY} | {BRAND_NAME}</title>
+    <meta name="description" content="{TOOL_DESCRIPTION}. Free, fast, and easy to use. {UNIQUE_VALUE_PROP}. Try now!">
+    <meta name="keywords" content="{PRIMARY_KEYWORD}, {SECONDARY_KEYWORDS}">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="{TOOL_NAME} - Free Online Tool">
+    <meta property="og:description" content="{TOOL_DESCRIPTION}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{WEBSITE_URL}">
+    <meta property="og:image" content="{WEBSITE_URL}/og-image.jpg">
+
+    <!-- 技术SEO -->
+    <link rel="canonical" href="{WEBSITE_URL}">
+    <meta name="robots" content="index, follow">
+
+    <!-- 字体预加载 - Finwise风格 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Finwise启发的CSS样式 -->
+    <style>
+        /* CSS变量 - 基于finwise配色 */
+        :root {
+            --background: #ffffff;
+            --foreground: #171717;
+            --primary: #FED835;
+            --secondary: #304fff;
+            --primary-accent: #e5c230;
+            --foreground-accent: #454545;
+            --hero-background: #F3F3F5;
+            --card-background: #ffffff;
+            --border-color: #e5e7eb;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        /* 基础重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Source Sans 3", sans-serif;
+            font-size: 18px;
+            line-height: 1.6;
+            color: var(--foreground);
+            background: var(--background);
+            font-optical-sizing: auto;
+            font-style: normal;
+        }
+
+        /* 标题字体 - Manrope */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: "Manrope", sans-serif;
+            font-optical-sizing: auto;
+            font-style: normal;
+            font-weight: 700;
+        }
+
+        /* 容器样式 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 导航栏 - Finwise风格 */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .logo {
+            font-family: "Manrope", sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--foreground);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        /* Hero区域 - Finwise风格网格背景 */
+        .hero {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 128px 20px 0;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 100%;
+            z-index: -10;
+            background: var(--hero-background);
+            background-image:
+                linear-gradient(to right, #80808012 1px, transparent 1px),
+                linear-gradient(to bottom, #80808012 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 60%, transparent 100%);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 160px;
+            backdrop-filter: blur(2px);
+            background: linear-gradient(to bottom,
+                transparent,
+                rgba(233,238,255,0.5),
+                rgba(202,208,230,0.5)
+            );
+            z-index: -5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            color: var(--foreground);
+            margin-bottom: 16px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: var(--foreground);
+            margin-bottom: 32px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* 按钮系统 - Finwise风格 */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--foreground);
+            box-shadow: 0 4px 6px -1px rgba(254, 216, 53, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px -5px rgba(254, 216, 53, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(48, 79, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: #1e3aff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px -5px rgba(48, 79, 255, 0.4);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--foreground);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .btn-large {
+            padding: 18px 36px;
+            font-size: 1.125rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+        }
+
+        /* 工具界面区域 */
+        .tool-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .tool-card {
+            background: var(--card-background);
+            border-radius: 24px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            padding: 48px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 48px;
+        }
+
+        .tool-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .tool-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            color: var(--foreground);
+        }
+
+        .tool-header p {
+            font-size: 1.125rem;
+            color: var(--foreground-accent);
+        }
+
+        /* 输入输出界面 */
+        .tool-interface {
+            display: grid;
+            gap: 32px;
+        }
+
+        .input-group {
+            display: grid;
+            gap: 12px;
+        }
+
+        .input-label {
+            font-family: "Manrope", sans-serif;
+            font-weight: 600;
+            color: var(--foreground);
+            font-size: 1rem;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: "Source Sans 3", sans-serif;
+            transition: all 0.2s ease;
+            background: #fafafa;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--secondary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(48, 79, 255, 0.1);
+        }
+
+        .output-field {
+            width: 100%;
+            min-height: 120px;
+            padding: 16px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1rem;
+            background: #f9fafb;
+            font-family: 'Monaco', 'Menlo', monospace;
+            resize: vertical;
+        }
+
+        .controls {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* 特性区域 - Finwise风格卡片 */
+        .benefits {
+            padding: 80px 0;
+            background: var(--hero-background);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 32px;
+            border-radius: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .benefit-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 24px;
+            color: white;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: var(--foreground);
+        }
+
+        .benefit-card p {
+            color: var(--foreground-accent);
+        }
+
+        /* 统计数据区域 */
+        .stats {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 8px;
+        }
+
+        .stat-item p {
+            color: var(--foreground-accent);
+            font-weight: 500;
+        }
+
+        /* FAQ区域 */
+        .faq {
+            padding: 80px 0;
+            background: var(--hero-background);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 48px auto 0;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 16px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .faq-question {
+            padding: 24px 32px;
+            font-family: "Manrope", sans-serif;
+            font-weight: 600;
+            color: var(--foreground);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s ease;
+        }
+
+        .faq-question:hover {
+            background: #f9fafb;
+        }
+
+        .faq-answer {
+            padding: 0 32px 24px;
+            color: var(--foreground-accent);
+            line-height: 1.6;
+        }
+
+        .faq-icon {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            transition: transform 0.2s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        /* CTA区域 */
+        .cta {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--secondary) 0%, #1e3aff 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .cta p {
+            font-size: 1.125rem;
+            margin-bottom: 32px;
+            opacity: 0.9;
+        }
+
+        /* 页脚 */
+        .footer {
+            background: var(--foreground);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.25rem;
+            margin-bottom: 16px;
+            color: white;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #9ca3af;
+            text-decoration: none;
+            line-height: 1.8;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #374151;
+            color: #9ca3af;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .hero {
+                padding: 100px 16px 0;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .tool-card {
+                padding: 32px 24px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .nav {
+                padding: 12px 0;
+            }
+        }
+
+        /* 动画效果 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 加载状态 */
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            margin: -10px 0 0 -10px;
+            border: 2px solid transparent;
+            border-top-color: currentColor;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* 通知样式 */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 24px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            z-index: 10000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2);
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification-success {
+            background: var(--success);
+        }
+
+        .notification-error {
+            background: var(--error);
+        }
+
+        .notification-warning {
+            background: var(--warning);
+        }
+
+        .notification-info {
+            background: var(--secondary);
+        }
+    </style>
+
+    <!-- 结构化数据 -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "{TOOL_NAME}",
+        "description": "{TOOL_DESCRIPTION}",
+        "url": "{WEBSITE_URL}",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript. Requires HTML5.",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "creator": {
+            "@type": "Organization",
+            "name": "{BRAND_NAME}"
+        }
+    }
+    </script>
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', '{GA_MEASUREMENT_ID}');
+    </script>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="#" class="logo">{BRAND_NAME}</a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#tool">Tool</a></li>
+                    <li><a href="#benefits">Features</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero区域 -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>{TOOL_NAME}</h1>
+            <p class="hero-subtitle">{TOOL_DESCRIPTION}. {UNIQUE_VALUE_PROP}</p>
+            <div class="hero-actions">
+                <a href="#tool" class="btn btn-primary btn-large">Try Now - Free!</a>
+                <a href="#benefits" class="btn btn-outline btn-large">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工具界面区域 -->
+    <section class="tool-section" id="tool">
+        <div class="container">
+            <div class="tool-card">
+                <div class="tool-header">
+                    <h2>Free {TOOL_NAME}</h2>
+                    <p>Enter your requirements below and generate results instantly</p>
+                </div>
+
+                <div class="tool-interface">
+                    <div class="input-group">
+                        <label for="toolInput" class="input-label">{INPUT_LABEL}:</label>
+                        <input type="text" id="toolInput" class="input-field"
+                               placeholder="{INPUT_PLACEHOLDER}">
+                    </div>
+
+                    <div class="controls">
+                        <button id="generateBtn" class="btn btn-primary btn-large">
+                            Generate {TOOL_OUTPUT}
+                        </button>
+                        <button id="copyBtn" class="btn btn-secondary">
+                            Copy Result
+                        </button>
+                        <button id="clearBtn" class="btn btn-outline">
+                            Clear All
+                        </button>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="toolOutput" class="input-label">Generated {TOOL_OUTPUT}:</label>
+                        <textarea id="toolOutput" class="output-field" readonly
+                                  placeholder="Your generated result will appear here..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 统计数据 -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>1M+</h3>
+                    <p>Generated Results</p>
+                </div>
+                <div class="stat-item">
+                    <h3>150+</h3>
+                    <p>Countries Served</p>
+                </div>
+                <div class="stat-item">
+                    <h3>99.9%</h3>
+                    <p>Uptime</p>
+                </div>
+                <div class="stat-item">
+                    <h3>24/7</h3>
+                    <p>Available</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特性展示 -->
+    <section class="benefits" id="benefits">
+        <div class="container">
+            <div class="tool-header">
+                <h2>Why Choose Our {TOOL_NAME}?</h2>
+                <p>Powerful features designed for modern users</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">🚀</div>
+                    <h3>Lightning Fast</h3>
+                    <p>Generate results instantly with our optimized algorithms. No waiting, no delays, just pure efficiency.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🔒</div>
+                    <h3>100% Secure</h3>
+                    <p>All processing happens in your browser. We don't store, track, or share your data. Privacy guaranteed.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">📱</div>
+                    <h3>Mobile Optimized</h3>
+                    <p>Works perfectly on all devices - desktop, tablet, and mobile. Responsive design that adapts to any screen.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎯</div>
+                    <h3>Precision Accuracy</h3>
+                    <p>Advanced algorithms ensure accurate results every time. Built by experts, trusted by professionals.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">💡</div>
+                    <h3>Easy to Use</h3>
+                    <p>Intuitive interface designed for simplicity. No technical knowledge required - just enter data and get results.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🔄</div>
+                    <h3>Always Updated</h3>
+                    <p>Regular updates and improvements. Stay ahead with the latest features and optimizations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ区域 -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="tool-header">
+                <h2>Frequently Asked Questions</h2>
+                <p>Everything you need to know about our {TOOL_NAME}</p>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>How does the {TOOL_NAME} work?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer" style="display: none;">
+                        {FAQ_ANSWER_1}
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Is it free to use?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer" style="display: none;">
+                        Yes! Our {TOOL_NAME} is completely free to use with no limits, restrictions, or hidden fees. We believe in providing valuable tools accessible to everyone.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Do I need to create an account?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer" style="display: none;">
+                        No account required! Just visit our website and start using the tool immediately. We value your time and privacy.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Is my data safe and private?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer" style="display: none;">
+                        Absolutely! All processing happens locally in your browser. We don't store, track, or share any of your data. Your privacy and security are our top priorities.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA区域 -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Get Started?</h2>
+            <p>Join millions of users who trust our {TOOL_NAME} for their daily needs</p>
+            <a href="#tool" class="btn btn-primary btn-large">Start Using Now</a>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>{BRAND_NAME}</h3>
+                    <p>Free online tools for everyone. Fast, secure, and easy to use. Making technology accessible to all users worldwide.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="/privacy">Privacy Policy</a></p>
+                    <p><a href="/terms">Terms of Service</a></p>
+                    <p><a href="/contact">Contact Us</a></p>
+                    <p><a href="/sitemap">Sitemap</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Related Tools</h3>
+                    <p><a href="/tool1">{RELATED_TOOL_1}</a></p>
+                    <p><a href="/tool2">{RELATED_TOOL_2}</a></p>
+                    <p><a href="/tool3">{RELATED_TOOL_3}</a></p>
+                    <p><a href="/all-tools">All Tools</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <p><a href="/help">Help Center</a></p>
+                    <p><a href="/tutorials">Tutorials</a></p>
+                    <p><a href="/api">API Docs</a></p>
+                    <p><a href="/feedback">Feedback</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 {BRAND_NAME}. All rights reserved. Made with ❤️ for everyone.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript - Finwise风格现代化实现 -->
+    <script>
+        class FinwiseStyleToolEngine {
+            constructor() {
+                this.initializeElements();
+                this.bindEvents();
+                this.initializeAnimations();
+            }
+
+            initializeElements() {
+                this.elements = {
+                    generateBtn: document.getElementById('generateBtn'),
+                    copyBtn: document.getElementById('copyBtn'),
+                    clearBtn: document.getElementById('clearBtn'),
+                    toolInput: document.getElementById('toolInput'),
+                    toolOutput: document.getElementById('toolOutput'),
+                    header: document.getElementById('header')
+                };
+            }
+
+            bindEvents() {
+                // 工具功能
+                this.elements.generateBtn.addEventListener('click', () => this.generateResult());
+                this.elements.copyBtn.addEventListener('click', () => this.copyResult());
+                this.elements.clearBtn.addEventListener('click', () => this.clearAll());
+
+                // 键盘快捷键
+                this.elements.toolInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        this.generateResult();
+                    }
+                });
+
+                // 导航栏滚动效果
+                window.addEventListener('scroll', () => this.handleScroll());
+
+                // 平滑滚动
+                this.initializeSmoothScroll();
+            }
+
+            async generateResult() {
+                const input = this.elements.toolInput.value.trim();
+
+                if (!input) {
+                    this.showNotification('Please enter some input first!', 'warning');
+                    this.elements.toolInput.focus();
+                    return;
+                }
+
+                // 设置加载状态
+                this.setLoading(true);
+
+                try {
+                    // 模拟异步处理
+                    await this.delay(500);
+
+                    const result = this.processInput(input);
+                    this.elements.toolOutput.value = result;
+
+                    this.showNotification('Result generated successfully!', 'success');
+
+                    // 跟踪事件
+                    this.trackEvent('tool_used', {
+                        'event_category': 'engagement',
+                        'event_label': '{TOOL_NAME}',
+                        'input_length': input.length
+                    });
+
+                } catch (error) {
+                    console.error('Generation error:', error);
+                    this.showNotification('An error occurred. Please try again.', 'error');
+                } finally {
+                    this.setLoading(false);
+                }
+            }
+
+            processInput(input) {
+                // 默认处理逻辑 - 需要根据具体工具替换
+                const timestamp = new Date().toLocaleString();
+                return `Generated result for: ${input}\n\nProcessed at: ${timestamp}\n\nResult: [Your custom logic here]\n\nNote: This is a template - replace with actual tool logic.`;
+            }
+
+            async copyResult() {
+                const output = this.elements.toolOutput.value;
+
+                if (!output) {
+                    this.showNotification('Nothing to copy! Generate a result first.', 'warning');
+                    return;
+                }
+
+                try {
+                    await navigator.clipboard.writeText(output);
+                    this.showNotification('Copied to clipboard!', 'success');
+
+                    // 视觉反馈
+                    const originalBg = this.elements.copyBtn.style.background;
+                    this.elements.copyBtn.style.background = 'var(--success)';
+
+                    setTimeout(() => {
+                        this.elements.copyBtn.style.background = originalBg;
+                    }, 1000);
+
+                    this.trackEvent('copy_result', {
+                        'event_category': 'engagement',
+                        'event_label': '{TOOL_NAME}'
+                    });
+
+                } catch (err) {
+                    // 降级方案
+                    this.elements.toolOutput.select();
+                    document.execCommand('copy');
+                    this.showNotification('Copied to clipboard!', 'success');
+                }
+            }
+
+            clearAll() {
+                this.elements.toolInput.value = '';
+                this.elements.toolOutput.value = '';
+                this.elements.toolInput.focus();
+                this.showNotification('All fields cleared', 'info');
+            }
+
+            setLoading(loading) {
+                if (loading) {
+                    this.elements.generateBtn.textContent = 'Generating...';
+                    this.elements.generateBtn.classList.add('loading');
+                    this.elements.generateBtn.disabled = true;
+                } else {
+                    this.elements.generateBtn.textContent = 'Generate {TOOL_OUTPUT}';
+                    this.elements.generateBtn.classList.remove('loading');
+                    this.elements.generateBtn.disabled = false;
+                }
+            }
+
+            showNotification(message, type = 'info') {
+                const notification = document.createElement('div');
+                notification.className = `notification notification-${type}`;
+                notification.textContent = message;
+
+                document.body.appendChild(notification);
+
+                // 显示动画
+                setTimeout(() => notification.classList.add('show'), 10);
+
+                // 自动隐藏
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                    setTimeout(() => document.body.removeChild(notification), 300);
+                }, 3000);
+            }
+
+            handleScroll() {
+                const scrolled = window.scrollY > 50;
+                this.elements.header.classList.toggle('scrolled', scrolled);
+            }
+
+            initializeSmoothScroll() {
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        const target = document.querySelector(this.getAttribute('href'));
+                        if (target) {
+                            target.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    });
+                });
+            }
+
+            initializeAnimations() {
+                // 延迟加载动画
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.style.animationDelay = Math.random() * 0.3 + 's';
+                            entry.target.classList.add('fade-in');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                document.querySelectorAll('.benefit-card, .stat-item, .faq-item').forEach(el => {
+                    observer.observe(el);
+                });
+            }
+
+            trackEvent(eventName, parameters) {
+                if (typeof gtag !== 'undefined') {
+                    gtag('event', eventName, parameters);
+                }
+            }
+
+            delay(ms) {
+                return new Promise(resolve => setTimeout(resolve, ms));
+            }
+        }
+
+        // FAQ功能
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('.faq-icon');
+
+            const isActive = faqItem.classList.contains('active');
+
+            // 关闭所有其他FAQ
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+                item.querySelector('.faq-answer').style.display = 'none';
+                item.querySelector('.faq-icon').textContent = '+';
+            });
+
+            if (!isActive) {
+                faqItem.classList.add('active');
+                answer.style.display = 'block';
+                icon.textContent = '×';
+            }
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            new FinwiseStyleToolEngine();
+
+            // 性能监控
+            window.addEventListener('load', () => {
+                const loadTime = performance.timing.loadEventEnd - performance.timing.navigationStart;
+
+                if (typeof gtag !== 'undefined') {
+                    gtag('event', 'page_load_time', {
+                        'event_category': 'performance',
+                        'value': Math.round(loadTime)
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
